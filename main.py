@@ -1,6 +1,6 @@
 import os
 d=os.getenv('MAKEFUN_INPUT_DIR','/input');o=os.getenv('MAKEFUN_OUTPUT_DIR','/output')
-f=next(x for x in os.listdir(d)if x[-3:]=='.in')
+f=os.listdir(d)[0]
 L=open(d+'/'+f).read().split();n=int(L[0]);p=1
 G=list(map(int,L[p:p+n*n]));p+=n*n+1
 nb={}
