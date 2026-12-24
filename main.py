@@ -13,7 +13,7 @@ def D(G,i):
  for k in range(n):u|=1<<G[r*n+k]|1<<G[k*n+c]
  z=F&~u
  for j,lt in nb[i]:
-  if v:=G[j]:z&=((1<<v)-1)if lt else -(1<<(v+1))
+  if v:=G[j]:z&=(1<<v)-1 if lt else -(1<<(v+1))
  return z
 def P(G):
  G=G[:]
@@ -22,7 +22,7 @@ def P(G):
   for i in range(n*n):
    if not G[i]:
     if not(z:=D(G,i)):return
-    if not z&(z-1):G[i]=(z&-z).bit_length()-1;ch=1
+    if not z&(z-1):G[i]=z.bit_length()-1;ch=1
   if not ch:return G
 def S(G):
  if G:=P(G):
