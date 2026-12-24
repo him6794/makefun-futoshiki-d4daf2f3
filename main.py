@@ -2,17 +2,17 @@ import os;d=os.getenv('MAKEFUN_INPUT_DIR','/input');o=os.getenv('MAKEFUN_OUTPUT_
 f=os.listdir(d)[0]
 L=open(d+'/'+f).read().split();n=int(L[0])
 G=list(map(int,L[1:1+n*n]));p=n*n+2
-nb={}
+nb=[[]for _ in range(n*n)]
 for _ in range(int(L[p-1])):
  a,b,s,c,e=L[p:p+5];p+=5
  x,y=int(a)*n+int(b)-n-1,int(c)*n+int(e)-n-1
- nb.setdefault(x,[]).append((y,s=='<'));nb.setdefault(y,[]).append((x,s!='<'))
+ nb[x].append((y,s=='<'));nb[y].append((x,s!='<'))
 F=(1<<(n+1))-2
 def D(G,i):
- r,c=divmod(i,n);u=0
+ r,c=i//n,i%n;u=0
  for k in range(n):u|=1<<G[r*n+k]|1<<G[k*n+c]
  z=F&~u
- for j,lt in nb.get(i,()):
+ for j,lt in nb[i]:
   if v:=G[j]:z&=((1<<v)-1)if lt else -(1<<(v+1))
  return z
 def P(G):
