@@ -1,8 +1,7 @@
-import os
-d=os.getenv('MAKEFUN_INPUT_DIR','/input');o=os.getenv('MAKEFUN_OUTPUT_DIR','/output')
+import os;d=os.getenv('MAKEFUN_INPUT_DIR','/input');o=os.getenv('MAKEFUN_OUTPUT_DIR','/output')
 f=os.listdir(d)[0]
-L=open(d+'/'+f).read().split();n=int(L[0]);p=1
-G=list(map(int,L[p:p+n*n]));p+=n*n+1
+L=open(d+'/'+f).read().split();n=int(L[0])
+G=list(map(int,L[1:1+n*n]));p=n*n+2
 nb={}
 for _ in range(int(L[p-1])):
  a,b,s,c,e=L[p:p+5];p+=5
@@ -14,8 +13,7 @@ def D(G,i):
  for k in range(n):u|=1<<G[r*n+k]|1<<G[k*n+c]
  z=F&~u
  for j,lt in nb.get(i,()):
-  v=G[j]
-  if v:z&=((1<<v)-1)if lt else ~((1<<(v+1))-1)
+  if v:=G[j]:z&=((1<<v)-1)if lt else -(1<<(v+1))
  return z
 def P(G):
  G=G[:]
