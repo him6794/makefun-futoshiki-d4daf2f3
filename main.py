@@ -3,7 +3,7 @@ f=os.listdir(d)[0]
 L=open(d+'/'+f).read().split();n=int(L[0])
 G=list(map(int,L[1:n*n+1]));p=n*n+2
 nb=[[]for _ in range(n*n)]
-for _ in range(int(L[p-1])):
+while p<len(L):
  a,b,s,c,e=L[p:p+5];p+=5
  x,y=int(a)*n+int(b)-n-1,int(c)*n+int(e)-n-1
  nb[x].append((y,s<'>'));nb[y].append((x,s>'<'))
@@ -20,7 +20,7 @@ def P(G):
   ch=0
   for i in range(n*n):
    if not G[i]:
-    if not(z:=D(G,i)):return
+    if (z:=D(G,i))==0:return
     if z&-z==z:G[i]=z.bit_length()-1;ch=1
   if not ch:return G
 def S(G):
@@ -34,4 +34,4 @@ def S(G):
    v=z&-z;z^=v;H=G[:];H[i]=v.bit_length()-1
    if R:=S(H):return R
 R=S(G);os.makedirs(o,511,1)
-open(o+'/'+f[:-3]+'.out','w').write('\n'.join(' '.join(map(str,R[r*n:(r+1)*n]))for r in range(n)))
+open(o+'/'+f[:-2]+'out','w').write('\n'.join(' '.join(map(str,R[r*n:(r+1)*n]))for r in range(n)))
