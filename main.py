@@ -17,7 +17,7 @@ def P(G):
   ch=0
   for i in range(n*n):
    if not G[i]:
-    if (z:=D(G,i))==0:return
+    if not(z:=D(G,i)):return
     if z&-z==z:G[i]=z.bit_length()-1;ch=1
   if not ch:return G
 def S(G):
