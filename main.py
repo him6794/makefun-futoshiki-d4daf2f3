@@ -21,7 +21,7 @@ def P(G):
   if not ch:return G
 def S(G):
  if G:=P(G[:]):
-  i,b=-1,n+1
+  i,b=-1,99
   for x in range(n*n):
    if not G[x]and(k:=D(G,x).bit_count())<b:b,i=k,x
   if i<0:return G
