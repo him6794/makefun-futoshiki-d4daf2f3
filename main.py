@@ -4,11 +4,10 @@ L=open(d+'/'+f).read().split();n=int(L[0])
 G=list(map(int,L[1:n*n+1]));p=n*n+2
 nb=[[]for _ in range(n*n)]
 while p<len(L):a,b,s,c,e=L[p:p+5];p+=5;x,y=int(a)*n+int(b)-n-1,int(c)*n+int(e)-n-1;nb[x].append((y,s<'>'));nb[y].append((x,s>'<'))
-F=(1<<n+1)-2
 def D(G,i):
  r,c=i//n,i%n;u=0
  for k in range(n):u|=1<<G[r*n+k]|1<<G[k*n+c]
- z=F&~u
+ z=((1<<n+1)-2)&~u
  for j,lt in nb[i]:
   if v:=G[j]:z&=((1<<v)-1)*lt or -(1<<v+1)
  return z
