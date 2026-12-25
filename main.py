@@ -6,7 +6,7 @@ nb=[[]for _ in range(n*n)]
 for _ in range(int(L[p-1])):
  a,b,s,c,e=L[p:p+5];p+=5
  x,y=int(a)*n+int(b)-n-1,int(c)*n+int(e)-n-1
- nb[x].append((y,s=='<'));nb[y].append((x,s!='<'))
+ nb[x].append((y,s<'>'));nb[y].append((x,s>'<'))
 F=(1<<(n+1))-2
 def D(G,i):
  r,c=i//n,i%n;u=0
@@ -16,24 +16,22 @@ def D(G,i):
   if v:=G[j]:z&=(1<<v)-1 if lt else -(1<<(v+1))
  return z
 def P(G):
- G=G[:]
  while 1:
   ch=0
   for i in range(n*n):
    if not G[i]:
     if not(z:=D(G,i)):return
-    if not z&(z-1):G[i]=z.bit_length()-1;ch=1
+    if z&-z==z:G[i]=z.bit_length()-1;ch=1
   if not ch:return G
 def S(G):
- if G:=P(G):
+ if G:=P(G[:]):
   i,b=-1,n+1
   for x in range(n*n):
    if not G[x]and(k:=D(G,x).bit_count())<b:b,i=k,x
   if i<0:return G
   z=D(G,i)
-  for v in range(1,n+1):
-   if z>>v&1:
-    H=G[:];H[i]=v
-    if R:=S(H):return R
+  while z:
+   v=z&-z;z^=v;H=G[:];H[i]=v.bit_length()-1
+   if R:=S(H):return R
 R=S(G);os.makedirs(o,exist_ok=1)
-open(o+'/'+f[:-3]+'.out','w').write('\n'.join(' '.join(map(str,R[r*n:(r+1)*n]))for r in range(n))+'\n')
+print('\n'.join(' '.join(map(str,R[r*n:(r+1)*n]))for r in range(n)),file=open(o+'/'+f[:-3]+'.out','w'))
