@@ -7,7 +7,7 @@ for _ in range(int(L[p-1])):
  a,b,s,c,e=L[p:p+5];p+=5
  x,y=int(a)*n+int(b)-n-1,int(c)*n+int(e)-n-1
  nb[x].append((y,s<'>'));nb[y].append((x,s>'<'))
-F=(1<<(n+1))-2
+F=(1<<n+1)-2
 def D(G,i):
  r,c=i//n,i%n;u=0
  for k in range(n):u|=1<<G[r*n+k]|1<<G[k*n+c]
@@ -34,4 +34,4 @@ def S(G):
    v=z&-z;z^=v;H=G[:];H[i]=v.bit_length()-1
    if R:=S(H):return R
 R=S(G);os.makedirs(o,511,1)
-print('\n'.join(' '.join(map(str,R[r*n:(r+1)*n]))for r in range(n)),file=open(o+'/'+f[:-3]+'.out','w'))
+open(o+'/'+f[:-3]+'.out','w').write('\n'.join(' '.join(map(str,R[r*n:(r+1)*n]))for r in range(n)))
