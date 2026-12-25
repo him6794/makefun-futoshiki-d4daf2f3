@@ -10,7 +10,7 @@ def D(G,i):
  for k in range(n):u|=1<<G[r*n+k]|1<<G[k*n+c]
  z=F&~u
  for j,lt in nb[i]:
-  if v:=G[j]:z&=(1<<v)-1 if lt else -(1<<v+1)
+  if v:=G[j]:z&=((1<<v)-1)*lt or -(1<<v+1)
  return z
 def P(G):
  while 1:
@@ -31,4 +31,4 @@ def S(G):
    v=z&-z;z^=v;H=G[:];H[i]=v.bit_length()-1
    if R:=S(H):return R
 R=S(G);os.makedirs(o,511,1)
-open(o+'/'+f[:-2]+'out','w').write('\n'.join(' '.join(map(str,R[r*n:(r+1)*n]))for r in range(n)))
+open(o+'/'+f[:-2]+'out','w').write('\n'.join(' '.join(map(str,R[r*n:r*n+n]))for r in range(n)))
