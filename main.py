@@ -1,7 +1,7 @@
 import os;d=os.getenv('MAKEFUN_INPUT_DIR','/input');o=os.getenv('MAKEFUN_OUTPUT_DIR','/output')
 f=os.listdir(d)[0]
 L=open(d+'/'+f).read().split();n=int(L[0])
-G=list(map(int,L[1:1+n*n]));p=n*n+2
+G=list(map(int,L[1:n*n+1]));p=n*n+2
 nb=[[]for _ in range(n*n)]
 for _ in range(int(L[p-1])):
  a,b,s,c,e=L[p:p+5];p+=5
@@ -13,7 +13,7 @@ def D(G,i):
  for k in range(n):u|=1<<G[r*n+k]|1<<G[k*n+c]
  z=F&~u
  for j,lt in nb[i]:
-  if v:=G[j]:z&=(1<<v)-1 if lt else -(1<<(v+1))
+  if v:=G[j]:z&=(1<<v)-1 if lt else -(1<<v+1)
  return z
 def P(G):
  while 1:
@@ -33,5 +33,5 @@ def S(G):
   while z:
    v=z&-z;z^=v;H=G[:];H[i]=v.bit_length()-1
    if R:=S(H):return R
-R=S(G);os.makedirs(o,exist_ok=1)
+R=S(G);os.makedirs(o,511,1)
 print('\n'.join(' '.join(map(str,R[r*n:(r+1)*n]))for r in range(n)),file=open(o+'/'+f[:-3]+'.out','w'))
