@@ -3,10 +3,7 @@ f=os.listdir(d)[0]
 L=open(d+'/'+f).read().split();n=int(L[0])
 G=list(map(int,L[1:n*n+1]));p=n*n+2
 nb=[[]for _ in range(n*n)]
-while p<len(L):
- a,b,s,c,e=L[p:p+5];p+=5
- x,y=int(a)*n+int(b)-n-1,int(c)*n+int(e)-n-1
- nb[x].append((y,s<'>'));nb[y].append((x,s>'<'))
+while p<len(L):a,b,s,c,e=L[p:p+5];p+=5;x,y=int(a)*n+int(b)-n-1,int(c)*n+int(e)-n-1;nb[x].append((y,s<'>'));nb[y].append((x,s>'<'))
 F=(1<<n+1)-2
 def D(G,i):
  r,c=i//n,i%n;u=0
