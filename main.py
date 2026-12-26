@@ -26,7 +26,8 @@ def S(G):
    if not G[x]and(k:=D(G,x).bit_count())<b:b,i=k,x
   if i<0:return G
   z=D(G,i)
-  while v:=z&-z:z^=v;H=G[:];H[i]=v.bit_length()-1
-  if R:=S(H):return R
+  while v:=z&-z:
+   z^=v;H=G[:];H[i]=v.bit_length()-1
+   if R:=S(H):return R
 R=S(G);os.makedirs(o,511,1)
 open(o+'/'+f[:-2]+'out','w').write('\n'.join(' '.join(map(str,R[r*n:r*n+n]))for r in range(n)))
